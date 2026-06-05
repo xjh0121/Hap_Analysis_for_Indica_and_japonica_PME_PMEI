@@ -1,0 +1,35 @@
+============================================================
+Task: 09_plot_LDheatmaps.R —— LD Heatmap PDFs
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/09_plot_LDheatmaps.R
+Input:       raw_data/{Japonica,Indica}/*_QC.vcf.gz  (re-extraction)
+             raw_data/osa1_r7.all_models.gff3.gz
+             raw_data/{PME,PMEI}_info.csv
+Output:      results/Figures/LDheatmaps/{Family}/{Subpop}/*_LDheatmap.pdf
+============================================================
+
+Summary
+-------
+  Total gene-subpop combinations:  184
+  PDFs generated:                   79
+  Low-sites skipped (<2 sites):      0
+  Errors:                           105
+    - No variants after filter by position:  54
+    - LD calculation internal error:         27
+    - No variants after filter by CDS:       24
+
+  PME/Japonica:  20 PDFs
+  PME/Indica:    22 PDFs
+  PMEI/Japonica: 13 PDFs
+  PMEI/Indica:   24 PDFs
+
+Key Design
+----------
+  - plot_LDheatmap() explicitly requires hapResult (NOT hapSummary)
+    -> Must re-extract raw hapResult from VCFs (vcf2hap without hap_summary)
+  - Architecture: Family -> Subpop (VCF once) -> Gene (filter -> vcf2hap -> LD)
+  - Site guard: n_sites = ncol(hapRaw) - 2; skip if < 2
+  - 27 internal LD errors: "No function to return to" from LDheatmap/genetics pkg
+    when all individuals homozygous at a site -> tryCatch caught gracefully
+  - Canvas: 8 x 8 inch PDF

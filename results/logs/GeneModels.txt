@@ -1,0 +1,30 @@
+============================================================
+Task: 07_plot_geneModels.R —— Gene Structure Model PDFs
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/07_plot_geneModels.R
+Input:       results/Haplotype/{Family}/{Subpop}/*.hap
+             raw_data/osa1_r7.all_models.gff3.gz
+             raw_data/{PME,PMEI}_info.csv  (gene coordinates)
+Output:      results/Figures/GeneModels/{Family}/{Subpop}/*_GeneModel.pdf
+============================================================
+
+Summary
+-------
+  Total .hap files processed:  106
+  PDFs generated:              106
+  Skipped/Failed:                0
+
+  PME/Japonica:  25 PDFs
+  PME/Indica:    30 PDFs
+  PMEI/Japonica: 18 PDFs
+  PMEI/Indica:   33 PDFs
+
+Key Design
+----------
+  - displayVarOnGeneModel() uses base R graphics -> pdf()/dev.off()
+  - GFF loaded once globally (Name NAs patched)
+  - Gene coordinate DB built from PME_info.csv + PMEI_info.csv
+  - Coordinate buffer: startPOS = start - 100, endPOS = end + 100
+  - Plot params: CDS_h=0.05, fiveUTR_h=0.25, threeUTR_h=0.25, cex=0.8
+  - Canvas: 8 x 4 inch PDF

@@ -1,0 +1,14 @@
+载入需要的程序包：ggplot2
+Registered S3 method overwritten by 'pegas':
+  method      from    
+  [.haplotype genetics
+>>> geneHapR patched for vcfR >= 1.15
+
+>>> Importing AccINFO from: 520_cultivar_info.csv
+>>> AccINFO: 520 samples, cols = Cultivar.Name, Subpopulation, Location, Accession
+
+>>> Found 106 .hap files to process
+
+
+>>> Done.  PDFs generated: 106  |  Skipped: 0  |  Total: 106
+    Figures saved under: E:/Claude_Work/results/Figures/HapNetworks

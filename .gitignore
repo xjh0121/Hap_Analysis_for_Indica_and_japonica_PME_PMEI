@@ -1,0 +1,13 @@
+# Large VCF files (exceed GitHub 100MB limit)
+*.vcf.gz
+*.vcf.gz.tbi
+
+# R temporary files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# OS files
+.DS_Store
+Thumbs.db

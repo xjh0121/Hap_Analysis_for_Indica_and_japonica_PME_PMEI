@@ -1,0 +1,23 @@
+任务：07_plot_geneModels — 基因结构模型变异标注
+===================================================
+
+脚本：E:/Claude_Work/scripts/07_plot_geneModels.R
+功能：遍历所有 .hap 文件，利用 displayVarOnGeneModel() 将单倍型变异位点可视化到真实基因结构模型上。
+
+输出目录：E:/Claude_Work/results/Figures/GeneModels/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：106 个
+- 跳过/失败：0 个
+- 零中断完成
+
+输出分布：
+  PME/Japonica:  25 PDF
+  PME/Indica:    30 PDF
+  PMEI/Japonica: 18 PDF
+  PMEI/Indica:   33 PDF
+
+绘图参数：displayVarOnGeneModel(gff, hapSummary, startPOS=start-100, endPOS=end+100,
+  CDS_h=0.05, fiveUTR_h=0.25, threeUTR_h=0.25, cex=0.8)
+PDF 规格：8×4 inch，base R 图形，展示外显子/CDS/UTR 结构及变异位点位置。
+基因坐标来源：合并 PME_info.csv + PMEI_info.csv，92 条基因坐标查找表。

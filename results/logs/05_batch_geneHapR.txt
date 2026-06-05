@@ -1,0 +1,24 @@
+任务：05_batch_geneHapR — 批量单倍型提取
+=============================================
+
+脚本：E:/Claude_Work/scripts/05_batch_geneHapR.R
+功能：利用 geneHapR 包，分别对 PME 和 PMEI 两个基因家族的所有成员，在 Japonica 和 Indica 两个亚群中依次进行单倍型分析（import_vcf → filter_vcf → vcf2hap → hap_summary → write.hap）。
+
+输出目录：E:/Claude_Work/results/Haplotype/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 .hap 文件：106 个
+- 跳过（无 CDS 变异或无位置变异）：78 个
+- 总计处理基因-亚群组合：184 组（92 基因 × 2 亚群）
+- 零中断完成
+
+输出分布：
+  PME/Japonica:  25 文件
+  PME/Indica:    30 文件
+  PMEI/Japonica: 18 文件
+  PMEI/Indica:   33 文件
+
+兼容性修复：
+1. 染色体命名不一致（VCF="1", GFF="Chr1", CSV="chr01"）→ csv2gff_chr() 转换 + VCF CHROM patch
+2. GFF Name 列 691,464 个 NA → gff$Name[is.na(gff$Name)] <- ""
+3. vcfR 1.16.0 列名 Key → VariantKey → assignInNamespace 注入修复版 vcf2hap_data

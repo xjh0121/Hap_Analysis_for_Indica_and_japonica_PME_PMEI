@@ -1,0 +1,27 @@
+任务：11_plot_siteEFF — 位点效应估算
+======================================
+
+脚本：E:/Claude_Work/scripts/11_plot_siteEFF.R
+功能：从 VCF 重新提取原始 hapResult，结合表型数据，利用 siteEFF() + plotEFF() 估算变异位点对表型的效应大小并投射到基因结构图上。
+
+输出目录：E:/Claude_Work/results/Figures/SiteEffects/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：106 个
+- 无 CDS 变异跳过：24 个
+- 无位置变异跳过：54 个
+- siteEFF 内部计算失败：0 个（所有有变异的基因均成功估算效应）
+- 总计处理：184 组
+
+输出分布：
+  PME/Japonica:  25 PDF
+  PME/Indica:    30 PDF
+  PMEI/Japonica: 18 PDF
+  PMEI/Indica:   33 PDF
+
+关键配置：
+- siteEFF 同样要求 hapResult 类，需从 VCF 重新提取
+- 绘图参数：showType=c("five_prime_UTR","CDS","three_prime_UTR"),
+  y="effect", ylab="effect", cex=0.5, legend.cex=0.8,
+  CDS.height=1, markMutants=TRUE, mutants.col=1, mutants.type=1, pch=20
+- PDF 规格：10×6 inch，基因为 base R 图形，展示每个位点对 10 种表型的效应大小

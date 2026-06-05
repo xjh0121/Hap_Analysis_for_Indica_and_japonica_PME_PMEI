@@ -1,0 +1,30 @@
+============================================================
+Task: 08_plot_hapNetworks.R —— Haplotype Network PDFs
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/08_plot_hapNetworks.R
+Input:       results/Haplotype/{Family}/{Subpop}/*.hap
+             raw_data/520_cultivar_info.csv  (AccINFO, Subpopulation groups)
+Output:      results/Figures/HapNetworks/{Family}/{Subpop}/*_HapNet.pdf
+============================================================
+
+Summary
+-------
+  Total .hap files processed:  106
+  PDFs generated:              106
+  Skipped/Failed:                0
+
+  PME/Japonica:  25 PDFs
+  PME/Indica:    30 PDFs
+  PMEI/Japonica: 18 PDFs
+  PMEI/Indica:   33 PDFs
+
+Key Design
+----------
+  - AccINFO import: row.names="Cultivar.ID" ensures C001/C002... match hap accessions
+  - get_hapNet(hapSummary, AccINFO, groupName="Subpopulation") -> haplotype network
+  - plotHapNet() uses base R graphics -> pdf()/dev.off()
+  - legend = FALSE (batch-safe; plotHapNet only supports absolute coords or locator())
+  - Network params: scale="log2", show.mutation=2, col.link=2, link.width=2
+  - Canvas: 10 x 8 inch PDF
+  - DEL markers replaced with "N" before network inference

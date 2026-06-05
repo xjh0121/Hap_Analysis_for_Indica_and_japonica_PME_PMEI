@@ -1,0 +1,37 @@
+PLINK v1.9.0-b.8 64-bit (22 Oct 2024)
+Options in effect:
+  --allow-extra-chr
+  --biallelic-only
+  --geno 0.2
+  --keep-allele-order
+  --maf 0.05
+  --out ./data/processed/Indica/Indica_QC
+  --recode vcf-iid
+  --set-missing-var-ids @:#
+  --vcf ./data/processed/Indica/Indica_pheno.vcf.gz
+
+Hostname: langchao-NF5280M5
+Working directory: /home/XJH/work
+Start time: Thu Jun  4 13:36:41 2026
+
+Random number seed: 1780551401
+515591 MB RAM detected; reserving 257795 MB for main workspace.
+--vcf: ./data/processed/Indica/Indica_QC-temporary.bed +
+./data/processed/Indica/Indica_QC-temporary.bim +
+./data/processed/Indica/Indica_QC-temporary.fam written.
+(279675 variants skipped.)
+17117351 variants loaded from .bim file.
+177 people (0 males, 0 females, 177 ambiguous) loaded from .fam.
+Ambiguous sex IDs written to ./data/processed/Indica/Indica_QC.nosex .
+Using 1 thread (no multithreaded calculations invoked).
+Before main variant filters, 177 founders and 0 nonfounders present.
+Calculating allele frequencies... done.
+Total genotyping rate is 0.838251.
+3983282 variants removed due to missing genotype data (--geno).
+9961039 variants removed due to minor allele threshold(s)
+(--maf/--max-maf/--mac/--max-mac).
+3173030 variants and 177 people pass filters and QC.
+Note: No phenotypes present.
+--recode vcf-iid to ./data/processed/Indica/Indica_QC.vcf ... done.
+
+End time: Thu Jun  4 13:37:43 2026

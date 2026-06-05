@@ -1,0 +1,26 @@
+============================================================
+Task: 06_plot_hapTables.R —— Haplotype Table PDFs
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/06_plot_hapTables.R
+Input:       results/Haplotype/{Family}/{Subpop}/*.hap
+Output:      results/Figures/HapTables/{Family}/{Subpop}/*_HapTable.pdf
+============================================================
+
+Summary
+-------
+  Total .hap files processed:  106
+  PDFs generated:              106
+  Skipped/Failed:                0
+
+  PME/Japonica:  25 PDFs
+  PME/Indica:    30 PDFs
+  PMEI/Japonica: 18 PDFs
+  PMEI/Indica:   33 PDFs
+
+Key Design
+----------
+  - import_hap() -> plotHapTable() -> ggsave(pdf, 8x6 inch)
+  - plotHapTable params: hapPrefix="H", angle=45, displayIndelSize=0
+  - Path parsing via basename()/dirname() for portability
+  - suppressWarnings for aes_() deprecation noise from geneHapR/ggplot2

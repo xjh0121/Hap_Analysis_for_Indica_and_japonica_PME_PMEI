@@ -1,0 +1,40 @@
+============================================================
+Task: 10_plot_hapVsPhenos.R —— Phenotype Association PDFs
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/10_plot_hapVsPhenos.R
+Input:       raw_data/{Japonica,Indica}/*_QC.vcf.gz  (re-extraction)
+             raw_data/osa1_r7.all_models.gff3.gz
+             raw_data/520_phenos.csv  (11 traits)
+             raw_data/{PME,PMEI}_info.csv
+Output:      results/Figures/PhenoAssociation/{Family}/{Subpop}/*.pdf
+============================================================
+
+Summary
+-------
+  Total gene-subpop combinations:  184
+  PDFs generated:                  106
+  Skipped:                          78
+    - No variants after filter by position:  54
+    - No variants after filter by CDS:       24
+
+  PME/Japonica:  25 PDFs
+  PME/Indica:    30 PDFs
+  PMEI/Japonica: 18 PDFs
+  PMEI/Indica:   33 PDFs
+
+Key Design
+----------
+  - hapVsPhenos() explicitly requires hapResult (NOT hapSummary)
+    -> Must re-extract raw hapResult from VCFs
+  - Pheno import: row.names="id_name" -> rownames = C001, C002... matching hap accessions
+  - Each PDF: 11 pages (id + 10 agronomic traits)
+  - Each page: boxplot/violin + ANOVA/T-test + Tukey HSD letter annotations
+  - minAcc = 4: groups with < 4 individuals excluded from statistical tests
+  - Canvas: 10 x 8 inch PDF
+
+Traits Analyzed
+---------------
+  Heading_date, Plant_height, Num_panicles, Num_effective_panicles,
+  Yield, Grain_weight, Spikelet_length, Grain_length, Grain_width,
+  Grain_thickness

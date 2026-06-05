@@ -1,0 +1,62 @@
+载入需要的程序包：ggplot2
+Registered S3 method overwritten by 'pegas':
+  method      from    
+  [.haplotype genetics
+>>> Found 106 .hap files to process
+
+Indel replcements are:
+TACGGCC->i1
+Indel replcements are:
+CGCTGCT->i1
+Indel replcements are:
+TC->i1; GTGTGGCGA->i2
+Indel replcements are:
+ACG->i1; GAC->i2; GATC->i3; GGTCGCC->i4; GCGA->i5; CG->i6; CGT->i7
+Indel replcements are:
+GCCGCCGCCGCCGCCTTTA->i1; GCCGCCTCCGCCGCCGCCGCCTTTA->i2; AGGT->i3; AT->i4
+Indel replcements are:
+GCGCCGGCGGCGA->i1
+Indel replcements are:
+GT->i1; CATTA->i2
+Indel replcements are:
+GCTT->i1
+Indel replcements are:
+CCGG->i1
+Indel replcements are:
+ACGG->i1; AGGTGGT->i2; CGGTGGT->i3; GCCATCT->i4; ACCATCT->i5; TCCGGCCCGGAGATGG->i6
+Indel replcements are:
+GAGCAGCAGC->i1
+Indel replcements are:
+TC->i1; GTGTGGCGA->i2
+Indel replcements are:
+ATCC->i1; CGCGGCGGCG->i2
+Indel replcements are:
+GCGA->i1
+Indel replcements are:
+ACCAGTCCGTGCATGACACG->i1; TGGTGATGATG->i2; CCATTGTGAATATGGAAGATACTACCTTGGTTGAAACG->i3
+Indel replcements are:
+TCGGCGGCGGCGG->i1
+Indel replcements are:
+CCGCCGACGGCACGCCGTA->i1
+Indel replcements are:
+GTCC->i1
+Indel replcements are:
+CTGTTGT->i1; AGAT->i2
+Indel replcements are:
+TTGG->i1
+Indel replcements are:
+CG->i1; CCGCCACCA->i2; CCGA->i3; GCAGCT->i4
+Indel replcements are:
+TC->i1
+Indel replcements are:
+ACGC->i1
+Indel replcements are:
+CGAG->i1
+Indel replcements are:
+TTGG->i1
+Indel replcements are:
+CG->i1; CCGCCACCA->i2; CCGA->i3; GCAGCT->i4
+警告多于50个(用warnings()来显示第一个到第50个)
+
+>>> Done.  PDFs generated: 106  |  Skipped: 0  |  Total: 106
+    Figures saved under: E:/Claude_Work/results/Figures/HapTables

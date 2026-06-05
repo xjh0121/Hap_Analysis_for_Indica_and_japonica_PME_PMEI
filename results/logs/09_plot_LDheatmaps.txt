@@ -1,0 +1,27 @@
+任务：09_plot_LDheatmaps — 连锁不平衡热图
+===========================================
+
+脚本：E:/Claude_Work/scripts/09_plot_LDheatmaps.R
+功能：遍历所有基因，从 VCF 重新提取原始 hapResult（非 hapSummary），利用 plot_LDheatmap() 批量生成 LD 热图 PDF。
+
+输出目录：E:/Claude_Work/results/Figures/LDheatmaps/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：79 个
+- 无 CDS 变异跳过：24 个
+- 无位置变异跳过：54 个
+- LD 计算内部错误跳过：27 个（全纯合位点导致 LD 矩阵计算失败，tryCatch 正确捕获）
+- 位点不足（<2）：0 个
+- 总计处理：184 组
+
+输出分布：
+  PME/Japonica:  20 PDF
+  PME/Indica:    22 PDF
+  PMEI/Japonica: 13 PDF
+  PMEI/Indica:   24 PDF
+
+特殊说明：
+- plot_LDheatmap 源码明确要求 hapResult 类（拒绝 hapSummary），因此必须从 VCF 重新提取原始 vcf2hap() 结果
+- 架构：Family → Subpop（VCF 读 1 次）→ Gene（filter → vcf2hap → LD → 清理），共 4 次 VCF 读取
+- 位点门槛：ncol(hapRaw) - 2 < 2 则跳过
+- PDF 规格：8×8 inch，上半为基因结构图，下半为成对 LD r² 热图

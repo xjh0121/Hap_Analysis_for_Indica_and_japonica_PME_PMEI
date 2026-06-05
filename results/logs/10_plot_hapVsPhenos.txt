@@ -1,0 +1,29 @@
+任务：10_plot_hapVsPhenos — 单倍型-表型关联分析
+=================================================
+
+脚本：E:/Claude_Work/scripts/10_plot_hapVsPhenos.R
+功能：从 VCF 重新提取原始 hapResult，结合 520 份水稻的 10 种农艺表型数据，利用 hapVsPhenos() 批量生成单倍型-表型关联箱线图/小提琴图 PDF。
+
+输出目录：E:/Claude_Work/results/Figures/PhenoAssociation/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：106 个
+- 无 CDS 变异跳过：24 个
+- 无位置变异跳过：54 个
+- 统计条件不足跳过：0 个
+- 总计处理：184 组
+
+输出分布（与 .hap 文件 1:1 对应）：
+  PME/Japonica:  25 PDF（每 PDF 含 11 页）
+  PME/Indica:    30 PDF
+  PMEI/Japonica: 18 PDF
+  PMEI/Indica:   33 PDF
+
+关键配置：
+- 表型数据：520_phenos.csv（Heading_date, Plant_height, Num_panicles,
+  Num_effective_panicles, Yield, Grain_weight, Spikelet_length,
+  Grain_length, Grain_width, Grain_thickness）
+- minAcc=4：单倍型样本数 < 4 不参与统计
+- hapVsPhenos 同样要求 hapResult 类，需从 VCF 重新提取
+- PDF 规格：10×8 inch，每 PDF 含 11 页（1 页 id + 10 页表型关联图），
+  每页含箱线图/小提琴图 + Tukey HSD 显著性字母标注

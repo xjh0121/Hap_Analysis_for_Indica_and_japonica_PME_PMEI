@@ -1,0 +1,35 @@
+============================================================
+Task: 05_batch_geneHapR.R —— Batch Haplotype Extraction
+============================================================
+Date:        2026-06-04
+Script:      E:/Claude_Work/scripts/05_batch_geneHapR.R
+Input:       raw_data/{Japonica,Indica}/*_QC.vcf.gz
+             raw_data/osa1_r7.all_models.gff3.gz
+             raw_data/{PME,PMEI}_info.csv
+Output:      results/Haplotype/{Family}/{Subpop}/*.hap
+============================================================
+
+Summary
+-------
+  Total gene-subpop combinations processed:  184  (92 genes x 2 subpops)
+  Successful .hap files generated:           106
+  Skipped (no CDS/position variants):         78
+
+  PME/Japonica:  25 .hap files
+  PME/Indica:    30 .hap files
+  PMEI/Japonica: 18 .hap files
+  PMEI/Indica:   33 .hap files
+
+Key Design
+----------
+  - geneHapR pipeline: import_vcf -> filter_vcf(type="CDS") -> vcf2hap -> hap_summary -> write.hap
+  - VCF read per subpop (4 reads total), single VCF in memory at a time
+  - Chromosome harmonisation: VCF "1" -> "Chr1" to match GFF seqnames
+  - GFF Name NA fix: 691,464 NAs replaced with "" to prevent str_detect NA propagation
+  - vcfR 1.16.0 compatibility: VariantKey -> Key rename in vcf2hap_data via assignInNamespace
+
+Issues Resolved
+---------------
+  1. chr naming mismatch (VCF="1", GFF="Chr1", CSV="chr01")
+  2. GFF$Name NAs breaking filter_vcf type-mode subsetting
+  3. vcfR 1.16.0 extract_gt_tidy column "VariantKey" vs geneHapR's expected "Key"

@@ -1,0 +1,26 @@
+任务：08_plot_hapNetworks — 单倍型网络图
+=========================================
+
+脚本：E:/Claude_Work/scripts/08_plot_hapNetworks.R
+功能：遍历所有 .hap 文件，利用 get_hapNet() + plotHapNet() 批量生成单倍型网络图 PDF。
+
+输出目录：E:/Claude_Work/results/Figures/HapNetworks/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：106 个
+- 跳过/失败：0 个
+- 零中断完成
+
+输出分布：
+  PME/Japonica:  25 PDF
+  PME/Indica:    30 PDF
+  PMEI/Japonica: 18 PDF
+  PMEI/Indica:   33 PDF
+
+关键配置：
+- AccINFO：row.names="Cultivar.ID"，groupName="Subpopulation"
+- 缺失值替换：hapSummary[hapSummary=="DEL"]="N"
+- 绘图参数：scale="log2", show.mutation=2, col.link=2, link.width=2,
+  pie.lim=c(0.5,2), labels=TRUE, cex.legend=0.6
+- legend=FALSE（批量安全，饼图颜色已编码亚群信息）
+- PDF 规格：10×8 inch

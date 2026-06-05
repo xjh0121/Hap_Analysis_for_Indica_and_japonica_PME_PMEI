@@ -1,0 +1,21 @@
+任务：06_plot_hapTables — 单倍型表格可视化
+=============================================
+
+脚本：E:/Claude_Work/scripts/06_plot_hapTables.R
+功能：遍历所有 .hap 文件，利用 geneHapR::plotHapTable() + ggplot2::ggsave() 批量生成单倍型表格 PDF。
+
+输出目录：E:/Claude_Work/results/Figures/HapTables/{Family}/{Subpop}/
+
+运行结果：
+- 成功生成 PDF：106 个
+- 跳过/失败：0 个
+- 零中断完成
+
+输出分布：
+  PME/Japonica:  25 PDF
+  PME/Indica:    30 PDF
+  PMEI/Japonica: 18 PDF
+  PMEI/Indica:   33 PDF
+
+绘图参数：plotHapTable(hap, hapPrefix="H", angle=45, displayIndelSize=0, title=geneID)
+PDF 规格：8×6 inch，单页矢量图，包含等位基因组成、个体分布及频率信息。

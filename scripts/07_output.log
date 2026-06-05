@@ -1,0 +1,16 @@
+载入需要的程序包：ggplot2
+Registered S3 method overwritten by 'pegas':
+  method      from    
+  [.haplotype genetics
+>>> geneHapR patched for vcfR >= 1.15
+
+>>> Loading GFF: osa1_r7.all_models.gff3.gz
+>>> GFF loaded.
+
+>>> Gene coordinate DB: 92 entries
+
+>>> Found 106 .hap files to process
+
+
+>>> Done.  PDFs generated: 106  |  Skipped: 0  |  Total: 106
+    Figures saved under: E:/Claude_Work/results/Figures/GeneModels
